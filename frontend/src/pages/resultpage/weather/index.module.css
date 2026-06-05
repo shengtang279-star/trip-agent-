@@ -1,0 +1,565 @@
+.context {
+    display:flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    min-height: 100%;
+    gap:12px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+}
+
+.firstrow {
+    min-height: 250px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 10px;
+    gap:12px;
+}  
+
+.firstrow .firstcol,
+.firstrow .secondcol {
+    padding:16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(20, 46, 61, 0.9), rgba(12, 28, 39, 0.92));
+}
+
+.firstrow .firstcol {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(111, 227, 255, 0.12);
+    background:
+      linear-gradient(180deg, rgba(13, 31, 46, 0.94), rgba(7, 17, 27, 0.96)),
+      radial-gradient(circle at top left, rgba(111, 227, 255, 0.08), transparent 24%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+      0 18px 40px rgba(2, 10, 18, 0.24);
+}
+
+.firstrow .firstcol > span,
+.firstrow .secondcol > span,
+.secondrow .firstcol > span,
+.secondrow .secondcol > span {
+    width: fit-content;
+    color: #6fe3ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(111, 227, 255, 0.08);
+    border-radius: 999px;
+    border: 1px solid rgba(111, 227, 255, 0.16);
+    padding: 6px 10px;
+}
+
+.span1 {
+    width: fit-content;
+    color: #6fe3ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(111, 227, 255, 0.08);
+    border-radius: 999px;
+    border: 1px solid rgba(111, 227, 255, 0.16);
+    padding: 6px 10px;
+}
+
+.climateHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.climateStatus {
+    min-width: 116px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(111, 227, 255, 0.18);
+    background: linear-gradient(180deg, rgba(111, 227, 255, 0.12), rgba(111, 227, 255, 0.04));
+    text-align: right;
+}
+
+.climateStatus strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #dff8ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.climateStatus small {
+    color: #86b7c7;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.climateBody {
+    max-width: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.climateEyebrow {
+    margin: 0;
+    color: #7ba4b2;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.firstrow .firstcol h2 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.18;
+    font-weight: 800;
+    color: #ebf7ff;
+    letter-spacing: -0.03em;
+}
+
+.climateDetail {
+    margin: 0;
+    max-width: 540px;
+    color: #8da9b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.summary2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.summaryCard {
+    min-height: 96px;
+    padding: 14px 16px;
+    border: 1px solid rgba(111, 227, 255, 0.12);
+    border-radius: 18px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02)),
+      radial-gradient(circle at top left, rgba(111, 227, 255, 0.06), transparent 60%);
+    transition: all 0.2s ease;
+}
+
+.summaryCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(111, 227, 255, 0.24);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.summary2 small {
+    display: block;
+    margin-bottom: 10px;
+    color: #8ba7bb;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.summary2 h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #ebf7ff;
+}
+
+.summaryCard p {
+    margin: 8px 0 0;
+    color: #7b97a9;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.firstrow .secondcol {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 18px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(111, 227, 255, 0.1);
+    background:
+      radial-gradient(circle at center, rgba(111, 227, 255, 0.12), transparent 28%),
+      linear-gradient(180deg, rgba(15, 40, 55, 0.96), rgba(8, 22, 34, 0.96));
+}
+
+.firstrow .secondcol::before {
+    content: '';
+    position: absolute;
+    inset: 18px 18px 18px 18px;
+    border: 1px solid rgba(111, 227, 255, 0.14);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.firstrow .secondcol::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 50%;
+    max-width: 230px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(111, 227, 255, 0.06), rgba(111, 227, 255, 0.52));
+    transform: translate(-100%, -50%) rotate(-12deg);
+    transform-origin: right center;
+    animation: monitorSweep 14s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes monitorSweep {
+  from {
+    transform: translate(-100%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-100%, -50%) rotate(360deg);
+  }
+}
+
+.monitorList {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.monitorItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 0 10px;
+    border-bottom: 1px solid rgba(120, 190, 220, 0.16);
+}
+
+.monitorItem:last-child {
+    border-bottom: none;
+}
+
+.monitorLabel {
+    color: rgba(235, 247, 255, 0.92);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.monitorValue {
+    color: #f1fbff;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: right;
+    letter-spacing: -0.01em;
+}
+
+.monitorItemAccent .monitorValue {
+    color: #79e3ff;
+    text-shadow: 0 0 14px rgba(121, 227, 255, 0.18);
+}
+
+.monitorItemAccent .monitorLabel {
+    color: #d7f8ff;
+}
+
+
+.secondrow {
+    flex:1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 10px;
+    gap:12px;
+    align-items: stretch;
+}
+
+.secondrow .firstcol,
+.secondrow .secondcol {
+    padding: 16px;
+    min-height: 240px;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 18px;
+    border: 1px solid rgba(111, 227, 255, 0.08);
+    background:
+      linear-gradient(180deg, rgba(15, 36, 49, 0.95), rgba(8, 22, 34, 0.96)),
+      radial-gradient(circle at top left, rgba(111, 227, 255, 0.06), transparent 28%);
+}
+
+.secondrow .firstcol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.forecastTitle {
+    margin: -4px 0 0;
+    color: #eef9ff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.forecastIntro {
+    margin: -8px 0 4px;
+    color: #8da9b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.forecastScroller {
+    flex: 1;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(111, 227, 255, 0.3) transparent;
+}
+
+.forecastScroller::-webkit-scrollbar {
+    height: 8px;
+}
+
+.forecastScroller::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.forecastScroller::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(111, 227, 255, 0.24);
+}
+
+.forecastTrack {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+}
+
+.forecastCard {
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+    flex: 0 0 180px;
+    padding: 14px 12px 12px;
+    border-radius: 18px;
+    border: 1px solid rgba(111, 227, 255, 0.1);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015)),
+      radial-gradient(circle at top left, rgba(111, 227, 255, 0.05), transparent 58%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.forecastCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(111, 227, 255, 0.22);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+      radial-gradient(circle at top left, rgba(111, 227, 255, 0.08), transparent 58%);
+}
+
+.forecastCard small {
+    display: block;
+    margin-bottom: 10px;
+    color: #80a2b4;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.forecastCard h3 {
+    margin: 0 0 10px;
+    color: #f0fbff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.forecastCard p {
+    margin: 0;
+    color: #d9ebf5;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.forecastTemp {
+    margin-bottom: 10px !important;
+    color: #f5fbff !important;
+    font-size: 26px !important;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.forecastMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(120, 190, 220, 0.14);
+}
+
+.forecastMeta p {
+    color: #b7cad5;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.forecastWind {
+    margin-top: 10px !important;
+    color: #7fe4ff !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.forecastHint {
+    margin-top: auto !important;
+    padding-top: 10px;
+    color: rgba(123, 151, 169, 0.4) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.secondrow .secondcol {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.insightTitle {
+    margin: 0;
+    color: #eef9ff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.insightIntro {
+    margin: 0;
+    color: #8da9b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.insightList {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.insightItem {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 10px 0;
+    border-top: 1px solid rgba(120, 190, 220, 0.12);
+}
+
+.insightItem:first-child {
+    border-top: none;
+    padding-top: 4px;
+}
+
+.insightDay {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.insightDay small {
+    color: #7f9dae;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.insightDay strong {
+    color: #eaf8ff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.insightContent {
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(111, 227, 255, 0.1);
+    background:
+      linear-gradient(180deg, rgba(111, 227, 255, 0.08), rgba(111, 227, 255, 0.03)),
+      radial-gradient(circle at top left, rgba(111, 227, 255, 0.04), transparent 70%);
+    color: #8fe9ff;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+@media (max-width:1200px) {
+    .firstrow {
+    grid-template-columns: 1fr;
+    } 
+    
+    .secondrow {
+    grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:900px) {
+    .summary2 {
+        grid-template-columns: 1fr;
+    }
+
+    .forecastCard {
+        flex-basis: 168px;
+    }
+
+    .climateHeader {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .climateStatus {
+        text-align: left;
+    }
+
+    .firstrow .firstcol h2 {
+        font-size: 26px;
+    }
+
+    .monitorItem {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .monitorValue {
+        text-align: left;
+    }
+
+    .insightItem {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .firstrow .secondcol::after {
+        animation: none;
+    }
+}

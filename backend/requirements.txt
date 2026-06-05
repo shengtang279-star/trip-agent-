@@ -1,0 +1,22 @@
+# First-pass dependency manifest for the refactor workspace.
+# Exact version locking can be added after the baseline is verified.
+fastapi
+uvicorn[standard]
+sqlalchemy
+aiomysql
+pymysql
+python-dotenv
+alembic
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt<5
+httpx
+langchain
+langchain-core
+langgraph
+langchain-openai
+langchain-mcp-adapters
+chromadb
+openai
+reportlab
+pytest

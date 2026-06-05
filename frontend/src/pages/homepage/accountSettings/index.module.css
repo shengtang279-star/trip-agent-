@@ -1,0 +1,307 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 42px 20px;
+  box-sizing: border-box;
+  color: #eef9ff;
+  background:
+    radial-gradient(circle at top left, rgba(79, 137, 255, 0.2), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(94, 255, 201, 0.12), transparent 24%),
+    linear-gradient(180deg, #06131f 0%, #081724 100%);
+}
+
+.backgroundGrid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(123, 217, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 217, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  margin-bottom: 10px;
+  color: #7ee4ff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: 42px;
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+.header p {
+  margin: 0;
+  color: #9fbaca;
+  font-size: 15px;
+}
+
+.backButton,
+.primaryButton {
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.backButton {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(111, 227, 255, 0.22);
+  color: #e9f8ff;
+  background: rgba(5, 16, 28, 0.72);
+}
+
+.backButton:hover,
+.primaryButton:hover {
+  border-color: rgba(111, 227, 255, 0.46);
+  transform: translateY(-1px);
+}
+
+.heroCard,
+.card {
+  border: 1px solid rgba(111, 227, 255, 0.13);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(10, 27, 40, 0.9), rgba(6, 17, 28, 0.84)),
+    radial-gradient(circle at top left, rgba(111, 227, 255, 0.06), transparent 56%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.heroCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 22px;
+}
+
+.heroAvatar {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  border: 1px solid rgba(111, 227, 255, 0.24);
+  border-radius: 20px;
+  color: #9decff;
+  background: linear-gradient(135deg, rgba(111, 227, 255, 0.22), rgba(79, 137, 255, 0.16));
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.heroContent span {
+  display: inline-flex;
+  margin-bottom: 6px;
+  color: #7ee4ff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.heroContent strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #f4fbff;
+  font-size: 24px;
+  word-break: break-all;
+}
+
+.heroContent p {
+  margin: 0;
+  color: #9fbaca;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.9fr;
+  gap: 18px;
+}
+
+.card {
+  padding: 20px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(120, 190, 220, 0.12);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid rgba(111, 227, 255, 0.16);
+  border-radius: 10px;
+  color: #7ee4ff;
+  background: rgba(111, 227, 255, 0.08);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.card h2 {
+  margin: 0;
+  color: #f4fbff;
+  font-size: 19px;
+}
+
+.infoList,
+.tipList {
+  display: grid;
+  gap: 12px;
+}
+
+.infoList div,
+.tipList div {
+  padding: 12px;
+  border: 1px solid rgba(111, 227, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.infoList span,
+.form span,
+.preferenceBlock > span {
+  display: block;
+  margin-bottom: 6px;
+  color: #8fb4c7;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.infoList strong,
+.tipList strong {
+  color: #eef9ff;
+  font-size: 14px;
+}
+
+.tipList p {
+  margin: 8px 0 0;
+  color: #9fbaca;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid rgba(111, 227, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(5, 16, 28, 0.78);
+  color: #eef9ff;
+  padding: 0 12px;
+  outline: none;
+}
+
+.form input:focus,
+.form select:focus {
+  border-color: rgba(111, 227, 255, 0.58);
+  box-shadow: 0 0 0 3px rgba(111, 227, 255, 0.08);
+}
+
+.form select option {
+  background: #081724;
+  color: #eef9ff;
+}
+
+.preferenceBlock {
+  display: grid;
+  gap: 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(111, 227, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cfe1ec;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tags input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #6fe3ff;
+}
+
+.primaryButton {
+  height: 46px;
+  border: 1px solid rgba(111, 227, 255, 0.28);
+  color: #f5fbff;
+  background: linear-gradient(135deg, rgba(111, 227, 255, 0.22), rgba(79, 137, 255, 0.14));
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 28px 14px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  .heroCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

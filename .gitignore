@@ -3,13 +3,26 @@
 
 # Keep repo metadata / docs you may still want
 !/.gitignore
+!/.gitattributes
 !/README.md
 
-# Only keep your rewritten frontend/backend code
-!/backend_ts/
-!/backend_ts/**
-!/frontend_ts/
-!/frontend_ts/**
+# Keep the refactored production workspace
+!/.env.example
+!/README_REFACTORED.md
+!/STEP_BY_STEP_REFACTOR_PLAN.md
+!/docker-compose.yml
+!/backend/
+!/backend/**
+!/frontend/
+!/frontend/**
+!/docs/
+!/docs/**
+!/infra/
+!/infra/**
+!/scripts/
+!/scripts/**
+!/tests/
+!/tests/**
 
 # OS / Editor
 .DS_Store
@@ -49,12 +62,20 @@ ENV/
 .env
 .env.local
 .env.*.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+!backend/.env.production.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
 backend_ts/.env
 frontend_ts/.env
 
 # Node / frontend dependencies
 node_modules/
 frontend_ts/node_modules/
+frontend/node_modules/
 
 # Build output
 dist/
@@ -62,6 +83,7 @@ dist-ssr/
 build/
 coverage/
 frontend_ts/dist/
+frontend/dist/
 
 # Runtime / temp files
 temp/
@@ -70,6 +92,10 @@ backend_ts/backend-dev.log
 backend_ts/backend-dev.err.log
 frontend_ts/frontend-ts-dev.log
 frontend_ts/frontend-ts-dev.err.log
+backend/backend-dev.log
+backend/backend-dev.err.log
+frontend/frontend-dev.log
+frontend/frontend-dev.err.log
 
 # Misc
 *.local

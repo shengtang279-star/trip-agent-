@@ -1,0 +1,376 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    padding: 18px;
+    box-sizing: border-box;
+    background: #06131f;
+    color: #edf8ff;
+}
+
+.hero {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid rgba(111, 227, 255, 0.18);
+    border-radius: 18px;
+    background:
+        linear-gradient(135deg, rgba(16, 45, 58, 0.92), rgba(7, 18, 31, 0.96)),
+        linear-gradient(90deg, rgba(255, 190, 92, 0.1), transparent 42%);
+}
+
+.hero small,
+.sectionHeader small,
+.metricItem small {
+    color: #8fb4c7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.hero h2,
+.sectionHeader h3 {
+    margin: 0;
+    color: #f4fbff;
+}
+
+.hero h2 {
+    margin-top: 8px;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.hero p {
+    margin: 10px 0 0;
+    color: #b8cfdd;
+    font-size: 15px;
+}
+
+.heroBudget {
+    min-width: 190px;
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(255, 190, 92, 0.11);
+    border: 1px solid rgba(255, 190, 92, 0.22);
+}
+
+.heroBudget span {
+    color: #ffd28e;
+    font-size: 13px;
+}
+
+.heroBudget strong {
+    color: #fff7e6;
+    font-size: 32px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.metricItem {
+    min-height: 112px;
+    display: grid;
+    align-content: center;
+    gap: 5px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(111, 227, 255, 0.12);
+    background: rgba(12, 30, 43, 0.82);
+}
+
+.metricItem strong {
+    color: #f7fbff;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.metricItem span {
+    color: #a8c0ce;
+    font-size: 13px;
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 18px;
+    align-items: start;
+}
+
+.timeline,
+.sidePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sectionHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sectionHeader h3 {
+    font-size: 20px;
+}
+
+.dayBlock,
+.hotelPanel,
+.budgetPanel,
+.suggestionPanel {
+    border: 1px solid rgba(116, 190, 220, 0.13);
+    border-radius: 16px;
+    background: rgba(10, 25, 38, 0.86);
+}
+
+.dayBlock {
+    padding: 18px;
+}
+
+.dayHead,
+.dayStats,
+.dayFoot,
+.hotelMeta,
+.totalBudget,
+.budgetRow div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dayHead strong {
+    display: block;
+    margin-top: 4px;
+    color: #f2fbff;
+    font-size: 20px;
+}
+
+.dayHead span {
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: #bdf2ff;
+    background: rgba(111, 227, 255, 0.08);
+    border: 1px solid rgba(111, 227, 255, 0.14);
+    font-size: 13px;
+}
+
+.dayStats {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.dayStats span {
+    padding: 7px 10px;
+    border-radius: 10px;
+    color: #d9edf7;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.spotList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.spotRow {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.spotIndex {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #8df1ff;
+    background: rgba(111, 227, 255, 0.12);
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.spotRow strong {
+    display: block;
+    color: #f8fcff;
+    font-size: 15px;
+}
+
+.spotRow p {
+    margin: 5px 0 0;
+    color: #9eb5c5;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.spotRow small {
+    color: #ffd18a;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dayFoot {
+    align-items: flex-start;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(116, 190, 220, 0.12);
+}
+
+.dayFoot span {
+    color: #b8cedb;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hotelPanel,
+.budgetPanel,
+.suggestionPanel {
+    padding: 16px;
+}
+
+.hotelPanel > strong {
+    display: block;
+    margin-top: 14px;
+    color: #fff7e8;
+    font-size: 20px;
+}
+
+.hotelPanel p,
+.suggestionPanel p {
+    margin: 10px 0 0;
+    color: #aec4d2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hotelMeta {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.hotelMeta span {
+    padding: 7px 10px;
+    border-radius: 999px;
+    color: #ffd39a;
+    background: rgba(255, 190, 92, 0.1);
+    border: 1px solid rgba(255, 190, 92, 0.16);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.budgetList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.budgetRow span {
+    color: #b8cbd8;
+    font-size: 13px;
+}
+
+.budgetRow strong {
+    color: #f5fbff;
+    font-size: 14px;
+}
+
+.budgetTrack {
+    position: relative;
+    height: 8px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.budgetFill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.cyan {
+    background: #6fe3ff;
+}
+
+.amber {
+    background: #ffbd5b;
+}
+
+.green {
+    background: #7ee087;
+}
+
+.blue {
+    background: #7197ff;
+}
+
+.totalBudget {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(116, 190, 220, 0.12);
+}
+
+.totalBudget span {
+    color: #b8cbd8;
+}
+
+.totalBudget strong {
+    color: #fff7e6;
+    font-size: 24px;
+}
+
+@media (max-width: 1180px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 820px) {
+    .hero,
+    .dayHead,
+    .dayFoot {
+        flex-direction: column;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spotRow {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+
+    .spotRow small {
+        grid-column: 2;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 560px) {
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+}

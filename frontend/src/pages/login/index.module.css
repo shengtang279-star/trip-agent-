@@ -1,0 +1,420 @@
+.page {
+    min-height: 100vh;
+    background:
+        linear-gradient(135deg, #07111c 0%, #081725 48%, #041019 100%);
+    color: #eef7ff;
+}
+
+.layout {
+    min-height: 100vh;
+    display: grid;
+    width: min(1380px, 100%);
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 0.95fr) minmax(380px, 430px);
+    gap: 64px;
+    align-items: center;
+    padding: 48px 56px;
+}
+
+.brandPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 680px;
+    padding: 28px 0;
+}
+
+.brandBadge {
+    width: fit-content;
+    padding: 8px 14px;
+    border: 1px solid rgba(115, 194, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(10, 28, 42, 0.72);
+    color: #8edaff;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+}
+
+.brandTitle {
+    margin: 0;
+    max-width: 620px;
+    font-size: 40px;
+    line-height: 1.08;
+    letter-spacing: 0.02em;
+}
+
+.brandSubtitle {
+    margin: 0;
+    max-width: 560px;
+    color: rgba(222, 240, 255, 0.82);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.featureList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 720px;
+}
+
+.featureCard {
+    padding: 22px 20px;
+    border: 1px solid rgba(108, 185, 241, 0.18);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(11, 30, 46, 0.88), rgba(6, 18, 29, 0.78));
+    box-shadow: inset 0 1px 0 rgba(194, 232, 255, 0.06);
+}
+
+.featureCard:nth-child(3) {
+    /* 横跨两列  */
+    grid-column: span 2;
+}
+
+.featureCard small {
+    display: block;
+    margin-bottom: 12px;
+    color: #73d6ff;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+}
+
+.featureCard strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.featureCard p {
+    margin: 0;
+    color: rgba(214, 232, 245, 0.76);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.brandFooter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    color: rgba(164, 204, 233, 0.66);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+.loginPanel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loginCard {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px 32px;
+    border: 1px solid rgba(110, 183, 232, 0.22);
+    border-radius: 30px;
+    background: linear-gradient(180deg, rgba(10, 24, 38, 0.96), rgba(6, 16, 26, 0.92));
+    box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(197, 234, 255, 0.08);
+    /* 背景模糊效果，增强玻璃质感 */
+    backdrop-filter: blur(16px);
+    position: relative;
+}
+
+.loginCard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(104, 198, 255, 0.3), rgba(104, 198, 255, 0.04));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.cardHeader {
+    margin-bottom: 24px;
+}
+
+.cardLabel {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #7ad7ff;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+}
+
+.cardHeader h2 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.cardHeader p {
+    margin: 0;
+    color: rgba(219, 236, 249, 0.72);
+    line-height: 1.7;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field span {
+    color: #cce8fb;
+    font-size: 14px;
+}
+
+.textInput,
+.passwordInput {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid rgba(114, 171, 207, 0.22);
+    border-radius: 14px;
+    background: rgba(8, 18, 28, 0.9);
+    color: #eff8ff;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.textInput :global(.ant-input),
+.passwordInput :global(.ant-input) {
+    background: transparent;
+    color: #eff8ff;
+    box-shadow: none;
+}
+
+.textInput :global(.ant-input::placeholder),
+.passwordInput :global(.ant-input::placeholder) {
+    color: rgba(171, 201, 223, 0.42);
+}
+
+/* 浏览器刷新后会自动回填表单，WebKit 会给输入框套默认白底，这里强制覆盖成页面的深色风格 */
+.textInput:global(.ant-input:-webkit-autofill),
+.textInput:global(.ant-input:-webkit-autofill:hover),
+.textInput:global(.ant-input:-webkit-autofill:focus) {
+    -webkit-text-fill-color: #eff8ff;
+    caret-color: #eff8ff;
+    -webkit-box-shadow: 0 0 0 1000px rgba(8, 18, 28, 0.95) inset;
+    box-shadow: 0 0 0 1000px rgba(8, 18, 28, 0.95) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.passwordInput :global(.ant-input:-webkit-autofill),
+.passwordInput :global(.ant-input:-webkit-autofill:hover),
+.passwordInput :global(.ant-input:-webkit-autofill:focus) {
+    -webkit-text-fill-color: #eff8ff;
+    caret-color: #eff8ff;
+    -webkit-box-shadow: 0 0 0 1000px rgba(8, 18, 28, 0.95) inset;
+    box-shadow: 0 0 0 1000px rgba(8, 18, 28, 0.95) inset;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.textInput:global(.ant-input:hover),
+.textInput:global(.ant-input:focus),
+.passwordInput:global(.ant-input-affix-wrapper-focused),
+.passwordInput:global(.ant-input-affix-wrapper:hover),
+.passwordInput:global(.ant-input-affix-wrapper:focus) {
+    border-color: rgba(84, 200, 255, 0.65);
+    background: rgba(9, 22, 34, 0.95);
+    box-shadow: 0 0 0 4px rgba(70, 168, 218, 0.14);
+}
+
+.textInput:global(.ant-input:focus) {
+    outline: none;
+}
+
+.passwordInput :global(.ant-input-suffix) {
+    color: #8edaff;
+}
+
+.passwordInput :global(.ant-input-password-icon) {
+    color: #8edaff;
+    font-size: 16px;
+}
+
+.passwordInput :global(.ant-input-password-icon:hover) {
+    color: #d6f4ff;
+}
+
+.passwordInput :global(.ant-input-password-icon svg) {
+    fill: currentColor;
+}
+
+.passwordInput :global(.ant-input-suffix button) {
+    color: #8edaff;
+}
+
+.passwordInput :global(.ant-input-suffix button:hover) {
+    color: #d6f4ff;
+}
+
+.formMeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.checkRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(217, 234, 244, 0.76);
+    font-size: 14px;
+}
+
+.checkRow input {
+    width: 16px;
+    height: 16px;
+    accent-color: #58cfff;
+}
+
+.linkButton {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #79d7ff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.primaryButton {
+    height: 52px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #2ea8ff 0%, #5be2ff 100%);
+    color: #042033;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 18px 34px rgba(46, 168, 255, 0.24);
+}
+
+.primaryButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 38px rgba(46, 168, 255, 0.32);
+    filter: brightness(1.05);
+}
+
+.divider {
+    position: relative;
+    margin: 22px 0 18px;
+    text-align: center;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid rgba(121, 170, 204, 0.18);
+}
+
+.divider span {
+    position: relative;
+    padding: 0 12px;
+    background: rgba(8, 19, 30, 0.96);
+    color: rgba(186, 215, 237, 0.56);
+    font-size: 13px;
+}
+
+.extraActions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.secondaryButton {
+    height: 48px;
+    border: 1px solid rgba(104, 177, 224, 0.22);
+    border-radius: 16px;
+    background: rgba(9, 22, 34, 0.78);
+    color: #e8f6ff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.bottomRow {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: rgba(200, 225, 243, 0.74);
+    font-size: 14px;
+}
+
+@media (max-width: 1120px) {
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px 24px 40px;
+    }
+
+    .brandPanel {
+        max-width: none;
+        padding: 0;
+    }
+
+    .featureList {
+        grid-template-columns: 1fr;
+    }
+
+    .featureCard:nth-child(3) {
+        grid-column: span 1;
+    }
+
+    .loginPanel {
+        justify-content: stretch;
+    }
+}
+
+@media (max-width: 640px) {
+    .page {
+        min-height: auto;
+    }
+
+    .layout {
+        padding: 20px 16px 28px;
+    }
+
+    .brandTitle {
+        font-size: 36px;
+    }
+
+    .brandSubtitle {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .loginCard {
+        padding: 24px 18px;
+        border-radius: 22px;
+    }
+
+    .cardHeader h2 {
+        font-size: 26px;
+    }
+
+    .formMeta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

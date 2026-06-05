@@ -1,0 +1,301 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #06131f;
+}
+
+.days {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border: 1px solid rgba(111, 227, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(7, 18, 34, 0.74);
+}
+
+.dayButton {
+    border: 1px solid rgba(111, 227, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: #a8c5d8;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dayButton:hover {
+    border-color: rgba(111, 227, 255, 0.38);
+    background: rgba(111, 227, 255, 0.08);
+    color: #eaf7ff;
+}
+
+.dayButtonActive {
+    background: linear-gradient(135deg, rgba(111, 227, 255, 0.24), rgba(31, 122, 255, 0.2));
+    color: #fff;
+    border-color: rgba(111, 227, 255, 0.58);
+    box-shadow: inset 0 0 0 1px rgba(111, 227, 255, 0.1), 0 10px 24px rgba(31, 122, 255, 0.18);
+}
+
+.panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 1px solid rgba(64, 183, 255, 0.15);
+    border-radius: 18px;
+    background:
+        linear-gradient(180deg, rgba(7, 18, 34, 0.92), rgba(4, 12, 24, 0.96));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.panelTitle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.panelTitle small {
+    color: rgba(204, 224, 255, 0.65);
+    letter-spacing: 0.12em;
+    font-size: 11px;
+}
+
+.panelTitle strong {
+    color: #f5f9ff;
+    font-size: 16px;
+}
+
+.panelMeta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.metaItem {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 92px;
+}
+
+.metaItem small {
+    color: rgba(204, 224, 255, 0.55);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+.metaItem strong {
+    color: #eaf3ff;
+    font-size: 14px;
+}
+
+.mapCard {
+    position: relative;
+    width: 100%;
+    height: min(560px, calc(100vh - 320px));
+    min-height: 360px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(64, 183, 255, 0.18);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.25);
+    background: #edf3f8;
+}
+
+.legend {
+    position: absolute;
+    z-index: 10;
+    right: 18px;
+    top: 18px;
+    display: flex;
+    gap: 12px;
+    padding: 9px 12px;
+    border: 1px solid rgba(8, 22, 36, 0.16);
+    border-radius: 12px;
+    background: rgba(5, 14, 26, 0.86);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(10px);
+}
+
+.mapLoading {
+    position: absolute;
+
+    /* 让这个遮罩贴满父容器四边 top: 0;right: 0;bottom: 0;left: 0; */
+    inset: 0; 
+
+    /* 意思是让这个遮罩贴满父容器四边 */
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 18, 30, 0.62);
+
+    /* 给遮罩后面的内容加模糊效果 */
+    backdrop-filter: blur(6px);
+}
+
+.mapLoadingInner {
+    min-width: 260px;
+    padding: 18px 22px;
+    border: 1px solid rgba(74, 201, 255, 0.28);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(11, 28, 44, 0.92), rgba(7, 18, 30, 0.96));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    text-align: center;
+}
+
+.mapLoadingInner strong {
+    display: block;
+    margin-top: 10px;
+    color: #eaf7ff;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+}
+
+.mapLoadingInner small {
+    display: block;
+    margin-top: 6px;
+    color: rgba(190, 225, 255, 0.72);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mapLoadingDot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #4ac9ff;
+    box-shadow: 0 0 0 0 rgba(74, 201, 255, 0.65);
+    animation: mapPulse 1.4s infinite;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #eaf7ff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.legend i {
+    display: inline-block;
+    width: 28px;
+    height: 0;
+    border-top-width: 4px;
+}
+
+.outboundLine {
+    border-top-style: solid;
+    border-top-color: #1f7aff;
+}
+
+.returnLine {
+    border-top-style: dashed;
+    border-top-color: #ff8a3d;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+}
+
+:global(.amap-marker-label) {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.nodeLabel {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 240px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    color: #f5fbff;
+    background: rgba(5, 14, 26, 0.88);
+    border: 1px solid rgba(111, 227, 255, 0.42);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(10px);
+}
+
+.nodeLabel span {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 900;
+    background: rgba(111, 227, 255, 0.16);
+    color: #9decff;
+}
+
+.nodeLabel strong {
+    overflow: hidden;
+    color: #f7fbff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hotelLabel {
+    border-color: rgba(255, 138, 61, 0.5);
+}
+
+.hotelLabel span {
+    background: rgba(255, 138, 61, 0.18);
+    color: #ffd0a8;
+}
+
+.attractionLabel {
+    border-color: rgba(111, 227, 255, 0.42);
+}
+
+@keyframes mapPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(74, 201, 255, 0.65);
+    }
+
+    70% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 14px rgba(74, 201, 255, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(74, 201, 255, 0);
+    }
+}
+
+@media (max-width: 1200px) {
+    .panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .panelMeta {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .mapCard {
+        height: 62vh;
+        min-height: 360px;
+    }
+}

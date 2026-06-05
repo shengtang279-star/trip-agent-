@@ -1,0 +1,75 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: trip_agent
+      MYSQL_USER: trip_agent
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-me}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      DB_DRIVER: mysql+aiomysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: trip_agent
+      DB_PASSWORD: ${DB_PASSWORD:-change-me}
+      DB_NAME: trip_agent
+      DB_ECHO: "false"
+      AUTO_CREATE_TABLES: "false"
+      SECRET_KEY: ${SECRET_KEY:-replace-with-a-long-random-secret}
+      API_KEY: ${API_KEY:-replace-with-your-llm-api-key}
+      BASE_URL: ${BASE_URL:-https://api.openai.com/v1}
+      MODEL_NAME: ${MODEL_NAME:-gpt-4o-mini}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      RAG_CHROMA_DIR: /var/lib/trip-agent/chroma
+      RAG_COLLECTION_NAME: travel_knowledge
+      RAG_TOP_K: 4
+      AMAP_API_KEY: ${AMAP_API_KEY:-replace-with-your-amap-api-key}
+      AMAP_MAPS_API_KEY: ${AMAP_MAPS_API_KEY:-}
+      AMAP_TIMEOUT_SECONDS: ${AMAP_TIMEOUT_SECONDS:-30}
+      AMAP_MAX_RETRIES: ${AMAP_MAX_RETRIES:-1}
+      AMAP_RETRY_DELAY_SECONDS: ${AMAP_RETRY_DELAY_SECONDS:-1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+    volumes:
+      - chroma-data:/var/lib/trip-agent/chroma
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_AMAP_WEB_JS_KEY: ${VITE_AMAP_WEB_JS_KEY:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql-data:
+  chroma-data:
