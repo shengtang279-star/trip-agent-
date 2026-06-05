@@ -1,0 +1,75 @@
+# Default: ignore everything at repo root
+/*
+
+# Keep repo metadata / docs you may still want
+!/.gitignore
+!/README.md
+
+# Only keep your rewritten frontend/backend code
+!/backend_ts/
+!/backend_ts/**
+!/frontend_ts/
+!/frontend_ts/**
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend_ts/.env
+frontend_ts/.env
+
+# Node / frontend dependencies
+node_modules/
+frontend_ts/node_modules/
+
+# Build output
+dist/
+dist-ssr/
+build/
+coverage/
+frontend_ts/dist/
+
+# Runtime / temp files
+temp/
+frontend_ts.zip
+backend_ts/backend-dev.log
+backend_ts/backend-dev.err.log
+frontend_ts/frontend-ts-dev.log
+frontend_ts/frontend-ts-dev.err.log
+
+# Misc
+*.local
